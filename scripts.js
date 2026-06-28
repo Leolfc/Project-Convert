@@ -52,7 +52,7 @@ function convertCurrency(amount, price, symbol) {
 
     total = formatCurrencyBRL(total).replace("R$", "");
     //Exibe o resultado total
-    result.textContent = `O total é de R$${total} Reais`;
+    result.textContent = `R$${total} Reais`;
     //Aplica a classe que exibe o footer para mostrar o resultado
     footer.classList.add("show-result");
   } catch (error) {
