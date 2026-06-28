@@ -11,7 +11,7 @@ const footer = document.querySelector("main footer");
 const description = document.getElementById("description");
 const result = document.querySelector("#result");
 
-// Manipulando o input amount para receber somente números.
+//Manipulando o input amount para receber somente números.
 amount.addEventListener("input", () => {
   const hasCharactereRegex = /\D+/g;
   amount.value = amount.value.replace(hasCharactereRegex, "");
@@ -41,10 +41,17 @@ function convertCurrency(amount, price, symbol) {
   try {
     //Exibindo a cotação da moeda selecionada
     description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`;
+  //Calcula o total
+    let total = amount * price
 
-    let total = amount * price;
+//Verifica se o valor digitado foi um número
+if(isNaN(total)){
+  return alert("Por favor, digite um valor corretamente para converter.")
+}
+
+    total = formatCurrencyBRL(total).replace("R$", "")
     //Exibe o resultado total
-    result.textContent = `O total é de R$ ${total}`;
+    result.textContent = `O total é de R$${total} Reais`;
     //Aplica a classe que exibe o footer para mostrar o resultado
     footer.classList.add("show-result");
   } catch (error) {
