@@ -41,19 +41,20 @@ body {
 main {
   width: 480px;
   border-radius: 1.5rem;
-
+max-width: 100%;
   border: 1px solid #2f3279;
   overflow-y: hidden;
 }
 
 form {
   background-color: #141534;
-
+justify-content: center;
   display: flex;
   flex-direction: column;
 
   padding: 3.5rem 4rem;
 }
+
 
 label {
   font-size: 0.75rem;
