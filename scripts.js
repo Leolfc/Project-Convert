@@ -34,6 +34,7 @@ form.onsubmit = (event) => {
         break;
     }
   }
+  amount.value = "";
 };
 
 //Função para converter a moeda
@@ -41,15 +42,15 @@ function convertCurrency(amount, price, symbol) {
   try {
     //Exibindo a cotação da moeda selecionada
     description.textContent = `${symbol} 1 = ${formatCurrencyBRL(price)}`;
-  //Calcula o total
-    let total = amount * price
+    //Calcula o total
+    let total = amount * price;
 
-//Verifica se o valor digitado foi um número
-if(isNaN(total)){
-  return alert("Por favor, digite um valor corretamente para converter.")
-}
+    //Verifica se o valor digitado foi um número
+    if (isNaN(total)) {
+      return alert("Por favor, digite um valor corretamente para converter.");
+    }
 
-    total = formatCurrencyBRL(total).replace("R$", "")
+    total = formatCurrencyBRL(total).replace("R$", "");
     //Exibe o resultado total
     result.textContent = `O total é de R$${total} Reais`;
     //Aplica a classe que exibe o footer para mostrar o resultado
